@@ -26,14 +26,14 @@ int main_menu() {
     //Engine loop
     while (true) {
         cout << "*** HadiStream: C++ Song Manager! ***" << endl;
-        cout << "[1] Display song database" << endl << "[2] Create a new playlist" << endl << "[3] Display last listened" << endl << "[4] Listen to a song" << endl << "[5] Exit" << endl;
+        cout << "[1] Display song database" << endl << "[2] Create a new playlist" << endl <<  "[3] Display current playlists" << endl << "[4] Display last listened" << endl << "[5] Listen to a song" << endl << "[6] Exit" << endl;
         cout << "Choice --> ";
         cin >> choice;
-        if (choice == 1 || choice == 2 || choice == 3 || choice == 4 || choice == 5) {
+        if (choice == 1 || choice == 2 || choice == 3 || choice == 4 || choice == 5 || choice == 6) {
             return choice;
         }
         else {
-            cout << "Choice must be an integer between 1 and 5, try again" << endl;
+            cout << "Choice must be an integer between 1 and 6, try again" << endl;
             cin.clear();
             cin.ignore(10000, '\n');
         }
@@ -53,7 +53,7 @@ int main() {
 
     //main menu functionality in main
     int choice = 0;
-    while (choice !=5) {
+    while (choice !=6) {
         choice = main_menu();
         switch (choice) {
             case 1: {
@@ -82,17 +82,32 @@ int main() {
                     if (choice == 0) {
                         more = false;
                     }
-                    if (!playlist.empty()) {
+                }
+                if (!playlist.empty()) {
                         playlists.push_back(playlist);
                     }
-                }
                 break;
             }
             case 3: {
-                cout << "Coming soon!" << endl;
+                if (!playlists.empty()) {
+                    for (int i = 0; i < playlists.size(); i++) {
+                        cout << "Playlist " << i+1 << ":" << endl;
+                        for (int id : playlists[i]) {
+                            cout << " " << songs[id].name << endl;
+                        }
+                        cout << endl;
+                    }
+                }
+                else {
+                    cout << "No current playlists to display!";
+                }
                 break;
             }
             case 4: {
+                
+                break;
+            }
+            case 5: {
                 cout << "Now playing: ";
                 if (listenq.empty()) {
                     vector<int> ids;
@@ -109,9 +124,26 @@ int main() {
                 listenq.pop();
                 cout << songs[curr].name << endl;
                 cout << "Songs left in queue: " << listenq.size() << endl;
+                cout << "To add another song to the queue, press 1. Otherwise, enter 0.";
+                int add = 0;
+                cin >> add;
+                if (add == 1) {
+                    int id = 0;
+                    cout << "Song ID: ";
+                    cin >> id;
+                    if (songs.count(id) == 0) {
+                        cout << "No song with that ID." << endl;
+                        cin.clear();
+                        cin.ignore(10000, '\n');
+                    }
+                    else {
+                        listenq.push(id);
+                        cout << "Added " << songs[id].name << endl;
+                    }
+                }
                 break;
             }
-            case 5: 
+            case 6: 
                 cout << "Goodbye!";
                 break;
             default: {
