@@ -5,6 +5,8 @@
 #include <map>
 #include <queue>
 #include <vector>
+#include <cstdlib>
+#include <ctime>
 
 using namespace std;
 
@@ -44,6 +46,9 @@ int main() {
     
     //vector to hold playlists
     vector<vector <int>> playlists;
+
+    //queue to hold 10 random songs initially and go from there
+    queue<int> listenq;
 
     //main menu functionality in main
     int choice = 0;
@@ -87,8 +92,22 @@ int main() {
                 break;
             }
             case 4: {
-                cout << "Current queue: " << endl;
-                
+                cout << "Now playing: ";
+                if (listenq.empty()) {
+                    vector<int> ids;
+                    for (auto entry : songs) {
+                        ids.push_back(entry.first);
+                    }
+                    for (int i = 0; i < 10; i++) {
+                        int pick = rand() % ids.size();
+                        listenq.push(ids[pick]);
+                        ids.erase(ids.begin() + pick);
+                    }
+                }
+                int curr = listenq.front();
+                listenq.pop();
+                cout << "Now playing: " << songs[curr].name << endl;
+                cout << "Songs left in queue: " << listenq.size() << endl;
                 break;
             }
             case 5: 
