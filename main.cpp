@@ -1,0 +1,128 @@
+//COMSC 210 | Lab 41 | Ismael Hadi
+#include <iostream>
+#include <string>
+#include <algorithm>
+#include <map>
+
+using namespace std;
+
+int gen_hash_index(string str);
+
+struct song {
+        string name;
+        int minutes;
+        int seconds;
+};
+
+//main_menu based on my binary tree manager
+int main_menu() {
+    int choice = 0;
+    //Engine loop
+    while (true) {
+        cout << "*** HadiStream: C++ Song Manager! ***" << endl;
+        cout << "[1] Display song database" << endl << "[2] Display last listened" << endl << "[3] Create a new playlist" << endl << "[4] Listen to a song" << endl << "[5] Exit" << endl;
+        cout << "Choice --> ";
+        cin >> choice;
+        if (choice == 1 || choice == 2 || choice == 3 || choice == 4 || choice == 5) {
+            return choice;
+        }
+        else {
+            cout << "Choice must be an integer between 1 and 5, try again" << endl;
+            cin.clear();
+            cin.ignore(10000, '\n');
+        }
+    }
+};
+
+int main() {
+    map<int, song> songs;
+    
+    //code to populate the hash map with 20 songs
+    songs[gen_hash_index("Dreams")] = {"Dreams", 4, 17};
+    songs[gen_hash_index("Africa")] = {"Africa", 4, 55};
+    songs[gen_hash_index("Hotel California")] = {"Hotel California", 6, 30};
+    songs[gen_hash_index("Bohemian Rhapsody")] = {"Bohemian Rhapsody", 5, 55};
+    songs[gen_hash_index("Blinding Lights")] = {"Blinding Lights", 3, 20};
+    songs[gen_hash_index("Levitating")] = {"Levitating", 3, 23};
+    songs[gen_hash_index("Billie Jean")] = {"Billie Jean", 4, 54};
+    songs[gen_hash_index("Sweet Child O' Mine")] = {"Sweet Child O' Mine", 5, 56};
+    songs[gen_hash_index("Smells Like Teen Spirit")] = {"Smells Like Teen Spirit", 5, 1};
+    songs[gen_hash_index("Stairway to Heaven")] = {"Stairway to Heaven", 8, 2};
+    songs[gen_hash_index("Imagine")] = {"Imagine", 3, 4};
+    songs[gen_hash_index("Hey Jude")] = {"Hey Jude", 7, 11};
+    songs[gen_hash_index("Wonderwall")] = {"Wonderwall", 4, 18};
+    songs[gen_hash_index("Take On Me")] = {"Take On Me", 3, 48};
+    songs[gen_hash_index("Mr. Brightside")] = {"Mr. Brightside", 3, 43};
+    songs[gen_hash_index("Rolling in the Deep")] = {"Rolling in the Deep", 3, 48};
+    songs[gen_hash_index("Shape of You")] = {"Shape of You", 3, 53};
+    songs[gen_hash_index("Uptown Funk")] = {"Uptown Funk", 4, 30};
+    songs[gen_hash_index("Viva la Vida")] = {"Viva la Vida", 4, 2};
+    songs[gen_hash_index("Jolene")] = {"Jolene", 2, 42};
+    songs[gen_hash_index("Yesterday")] = {"Yesterday", 2, 5};
+    songs[gen_hash_index("Don't Stop Believin'")] = {"Don't Stop Believin'", 4, 10};
+    songs[gen_hash_index("Livin' on a Prayer")] = {"Livin' on a Prayer", 4, 9};
+    songs[gen_hash_index("Sweet Caroline")] = {"Sweet Caroline", 3, 21};
+    songs[gen_hash_index("Lose Yourself")] = {"Lose Yourself", 5, 26};
+    songs[gen_hash_index("Shake It Off")] = {"Shake It Off", 3, 39};
+    songs[gen_hash_index("Happy")] = {"Happy", 3, 53};
+    songs[gen_hash_index("Despacito")] = {"Despacito", 3, 49};
+    songs[gen_hash_index("Thriller")] = {"Thriller", 5, 57};
+    songs[gen_hash_index("Purple Rain")] = {"Purple Rain", 8, 41};
+    songs[gen_hash_index("Superstition")] = {"Superstition", 4, 26};
+    songs[gen_hash_index("Let It Be")] = {"Let It Be", 3, 50};
+    songs[gen_hash_index("Hallelujah")] = {"Hallelujah", 4, 39};
+    songs[gen_hash_index("Royals")] = {"Royals", 3, 10};
+    songs[gen_hash_index("Radioactive")] = {"Radioactive", 3, 6};
+    songs[gen_hash_index("Seven Nation Army")] = {"Seven Nation Army", 3, 52};
+    songs[gen_hash_index("Using Somebody")] = {"Using Somebody", 3, 50};
+    songs[gen_hash_index("Clocks")] = {"Clocks", 5, 7};
+    songs[gen_hash_index("Believer")] = {"Believer", 3, 24};
+    songs[gen_hash_index("Sunflower")] = {"Sunflower", 2, 38};
+    songs[gen_hash_index("Stay")] = {"Stay", 2, 21};
+
+    //main menu functionality in main
+    int choice = 0;
+    while (choice !=5) {
+        choice = main_menu();
+        switch (choice) {
+            case 1: {
+                cout << "Data base is as shown below: " << endl;
+                for (auto entry : songs) {
+                    cout << "ID: " << entry.first << "   Name: " << entry.second.name << "    Length: " << entry.second.minutes << " minutes and " << entry.second.seconds << " second(s)" << endl;
+                }
+                break;
+            }
+            case 2: {
+                cout << "Coming soon!" << endl;
+                break;
+            }
+            case 3: {
+                cout << "Coming soon!" << endl;
+                break;
+            }
+            case 4: {
+                cout << "Coming soon!" << endl;
+                break;
+            }
+            case 5: 
+                cout << "Goodbye!";
+                break;
+            default: {
+                cout << "Must be an integer between 1-5" << endl;
+                break;
+            }
+        }
+    }
+
+    return 0;
+}
+
+//hash generation inspired from lab 37
+int gen_hash_index(string str) {
+    int sum = 0;
+    for (int i = 0; i < str.length(); i++) {
+        int j = (int) str[i];
+        sum += j;
+    }
+    return sum;
+}
