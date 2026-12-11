@@ -24,7 +24,7 @@ int main_menu() {
     //Engine loop
     while (true) {
         cout << "*** HadiStream: C++ Song Manager! ***" << endl;
-        cout << "[1] Display song database" << endl << "[2] Display last listened" << endl << "[3] Create a new playlist" << endl << "[4] Listen to a song" << endl << "[5] Exit" << endl;
+        cout << "[1] Display song database" << endl << "[2] Create a new playlist" << endl << "[3] Display last listened" << endl << "[4] Listen to a song" << endl << "[5] Exit" << endl;
         cout << "Choice --> ";
         cin >> choice;
         if (choice == 1 || choice == 2 || choice == 3 || choice == 4 || choice == 5) {
@@ -56,13 +56,21 @@ int main() {
                 break;
             }
             case 2: {
+                vector<int> playlist; 
                 cout <<"Enter the ID of the first song you would like to add to this playlist:" << endl;
                 bool more = true;
                 while (more) {
                     int ID;
                     cin >> ID;
-                    cout << "Song " << ID " entered into playlist 
+                    playlist.push_back(ID);
+                    cout << "Song " << songs[ID].name << " entered into playlist " << "Enter 1 to add another or enter 0 to exit playlist maker." << endl;
+                    int choice = 0;
+                    cin >> choice;
+                    if (choice == 0) {
+                        more = false;
+                    }
                 }
+
                 break;
             }
             case 3: {
