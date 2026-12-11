@@ -41,6 +41,7 @@ int main_menu() {
 };
 
 int main() {
+    srand(time(0));
     map<int, song> songs;
     songs = populatesongs();
     
@@ -106,7 +107,7 @@ int main() {
                 }
                 int curr = listenq.front();
                 listenq.pop();
-                cout << "Now playing: " << songs[curr].name << endl;
+                cout << songs[curr].name << endl;
                 cout << "Songs left in queue: " << listenq.size() << endl;
                 break;
             }
