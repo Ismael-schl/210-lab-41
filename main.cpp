@@ -3,6 +3,8 @@
 #include <string>
 #include <algorithm>
 #include <map>
+#include <queue>
+#include <vector>
 
 using namespace std;
 
@@ -13,6 +15,8 @@ struct song {
         int minutes;
         int seconds;
 };
+
+map<int, song> populatesongs();
 
 //main_menu based on my binary tree manager
 int main_menu() {
@@ -36,8 +40,65 @@ int main_menu() {
 
 int main() {
     map<int, song> songs;
+    songs = populatesongs();
     
-    //code to populate the hash map with 20 songs
+
+    //main menu functionality in main
+    int choice = 0;
+    while (choice !=5) {
+        choice = main_menu();
+        switch (choice) {
+            case 1: {
+                cout << "Data base is as shown below: " << endl;
+                for (auto entry : songs) {
+                    cout << "ID: " << entry.first << "   Name: " << entry.second.name << "    Length: " << entry.second.minutes << " minutes and " << entry.second.seconds << " second(s)" << endl;
+                }
+                break;
+            }
+            case 2: {
+                cout <<"Enter the ID of the first song you would like to add to this playlist:" << endl;
+                bool more = true;
+                while (more) {
+                    int ID;
+                    cin >> ID;
+                    cout << "Song " << ID " entered into playlist 
+                }
+                break;
+            }
+            case 3: {
+                cout << "Coming soon!" << endl;
+                break;
+            }
+            case 4: {
+                cout << "Coming soon!" << endl;
+                break;
+            }
+            case 5: 
+                cout << "Goodbye!";
+                break;
+            default: {
+                cout << "Must be an integer between 1-5" << endl;
+                break;
+            }
+        }
+    }
+
+    return 0;
+}
+
+//hash generation inspired from lab 37
+int gen_hash_index(string str) {
+    int sum = 0;
+    for (int i = 0; i < str.length(); i++) {
+        int j = (int) str[i];
+        sum += j;
+    }
+    return sum;
+}
+
+//map population
+map<int, song> populatesongs () {
+    map<int, song> songs;
     songs[gen_hash_index("Dreams")] = {"Dreams", 4, 17};
     songs[gen_hash_index("Africa")] = {"Africa", 4, 55};
     songs[gen_hash_index("Hotel California")] = {"Hotel California", 6, 30};
@@ -80,49 +141,5 @@ int main() {
     songs[gen_hash_index("Sunflower")] = {"Sunflower", 2, 38};
     songs[gen_hash_index("Stay")] = {"Stay", 2, 21};
 
-    //main menu functionality in main
-    int choice = 0;
-    while (choice !=5) {
-        choice = main_menu();
-        switch (choice) {
-            case 1: {
-                cout << "Data base is as shown below: " << endl;
-                for (auto entry : songs) {
-                    cout << "ID: " << entry.first << "   Name: " << entry.second.name << "    Length: " << entry.second.minutes << " minutes and " << entry.second.seconds << " second(s)" << endl;
-                }
-                break;
-            }
-            case 2: {
-                cout << "Coming soon!" << endl;
-                break;
-            }
-            case 3: {
-                cout << "Coming soon!" << endl;
-                break;
-            }
-            case 4: {
-                cout << "Coming soon!" << endl;
-                break;
-            }
-            case 5: 
-                cout << "Goodbye!";
-                break;
-            default: {
-                cout << "Must be an integer between 1-5" << endl;
-                break;
-            }
-        }
-    }
-
-    return 0;
-}
-
-//hash generation inspired from lab 37
-int gen_hash_index(string str) {
-    int sum = 0;
-    for (int i = 0; i < str.length(); i++) {
-        int j = (int) str[i];
-        sum += j;
-    }
-    return sum;
+    return songs;
 }
