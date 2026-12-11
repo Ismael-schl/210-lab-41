@@ -42,6 +42,8 @@ int main() {
     map<int, song> songs;
     songs = populatesongs();
     
+    //vector to hold playlists
+    vector<vector <int>> playlists;
 
     //main menu functionality in main
     int choice = 0;
@@ -57,20 +59,27 @@ int main() {
             }
             case 2: {
                 vector<int> playlist; 
-                cout <<"Enter the ID of the first song you would like to add to this playlist:" << endl;
-                bool more = true;
-                while (more) {
-                    int ID;
+                int more = 1;
+                while (more == 1) {
+                    cout <<"Enter the ID of the first song you would like to add to this playlist:" << endl;
+                    int ID = 0;
                     cin >> ID;
+                    if (songs.count(ID) == 0) {
+                        cout << "No song in the database has that ID, try again." << endl;
+                        cin.clear();
+                        cin.ignore(100000, '\n');
+                        continue;
+                    }
                     playlist.push_back(ID);
-                    cout << "Song " << songs[ID].name << " entered into playlist " << "Enter 1 to add another or enter 0 to exit playlist maker." << endl;
-                    int choice = 0;
-                    cin >> choice;
+                    cout << "Song " << songs[ID].name << " entered into playlist " << endl << "Enter 1 to add another or enter 0 to exit playlist maker." << endl;
+                    cin >> more;
                     if (choice == 0) {
                         more = false;
                     }
+                    if (!playlist.empty()) {
+                        playlists.push_back(playlist);
+                    }
                 }
-
                 break;
             }
             case 3: {
@@ -78,7 +87,8 @@ int main() {
                 break;
             }
             case 4: {
-                cout << "Coming soon!" << endl;
+                cout << "Current queue: " << endl;
+                
                 break;
             }
             case 5: 
