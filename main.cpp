@@ -78,9 +78,10 @@ int main() {
                     }
                     playlist.push_back(ID);
                     cout << "Song " << songs[ID].name << " entered into playlist " << endl << "Enter 1 to add another or enter 0 to exit playlist maker." << endl;
-                    cin >> more;
-                    if (choice == 0) {
-                        more = false;
+                    while (!(cin>>more) || (more !=0 && more != 1)) {
+                        cout << "Please enter 1 or 0." << endl;
+                        cin.clear();
+                        cin.ignore(100000, '\n');
                     }
                 }
                 if (!playlist.empty()) {
@@ -99,12 +100,12 @@ int main() {
                     }
                 }
                 else {
-                    cout << "No current playlists to display!";
+                    cout << "No current playlists to display!\n";
                 }
                 break;
             }
             case 4: {
-                
+                cout << "Coming soon!\n";
                 break;
             }
             case 5: {
@@ -124,7 +125,7 @@ int main() {
                 listenq.pop();
                 cout << songs[curr].name << endl;
                 cout << "Songs left in queue: " << listenq.size() << endl;
-                cout << "To add another song to the queue, press 1. Otherwise, enter 0.";
+                cout << "To add another song to the queue, press 1. Otherwise, enter 0.\n";
                 int add = 0;
                 cin >> add;
                 if (add == 1) {
@@ -147,7 +148,7 @@ int main() {
                 cout << "Goodbye!";
                 break;
             default: {
-                cout << "Must be an integer between 1-5" << endl;
+                cout << "Must be an integer between 1-6" << endl;
                 break;
             }
         }
